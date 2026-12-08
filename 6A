@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Display office - Berca</title>
+<style>
+@keyframes warnaWarniGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.quote-box {
+  position: relative;
+  overflow: visible !important;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  background-color: #1a1a1e;
+}
+
+/* Border gambar utama: EMAS statis, tetap lengkung (rounded) */
+.quote-box::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  z-index: -1;
+  border-radius: 33px;
+  background: linear-gradient(135deg, #FFD700, #B8860B, #FFECB3, #FFD700);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.55);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-shadow: 1px 2px 4px rgba(0,0,0,.7);
+  background-color: #00ff00;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.main-content {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 65px;
+  top: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.quote-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  border-radius: 35px;
+}
+
+/* HEADER TOP: membawa border animasi warna-warni */
+#headerTop {
+  position: relative;
+  z-index: 1;
+  display: table;          /* dasar: tabel, jalan di browser lama */
+  table-layout: fixed;
+  align-items: center;
+  background: rgba(0,0,0,.45);
+  padding: 10px 25px;
+  border-radius: 18px;
+  margin-bottom: 0px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+#headerTop::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  z-index: -1;
+  border-radius: 31px;
+  background: linear-gradient(
+    90deg,
+    #4285f4,
+    #9b51e0,
+    #e91e63,
+    #00d2ff,
+    #4285f4
+  );
+  background-size: 300% 300%;
+  animation: warnaWarniGlow 4s linear infinite;
+  box-shadow: 0 0 25px rgba(155, 81, 224, 0.5);
+}
+
+/* Tiga kolom header (jam | nama kantor | logo) untuk layout tabel */
+#headerTop > div { display: table-cell; vertical-align: middle; }
+#headerTop > #jamDigital { width: 12%; }
+#headerTop > .header-center { width: 73%; }
+#headerTop > .header-right { width: 15%; }
+
+/* Browser modern yang mendukung CSS grid */
+@supports (display: grid) {
+  #headerTop { display: grid; grid-template-columns: 22% 70% 30%; align-items: center; }
+  #headerTop > div { display: block; width: auto; }
+}
+
+#jamDigital {
+  font-size: 5rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 15px rgba(0,255,255,.9);
+  line-height: 1;
+}
+.kedip { }
+
+.header-center {
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+}
+#kantorName { font-size:2.2rem; font-weight:850; line-height: 1.2; }
+
+#alamatWrapper {
+  margin-top: 6px;
+  width: 100%;
+}
+#alamatMasjid {
+  display: block;
+  font-size: 1.3rem;
+  color: #ffeeaa;
+}
+
+/* Logo di kanan header */
+.header-right {
+  text-align: right;
+  min-width: 0;
+}
+#logoKantor {
+  display: inline-block;
+  height: 130px;
+  max-height: none;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.footer-text {
+  position: relative;
+  background: rgba(0,0,0,.85);
+  padding-top: 5px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+</style>
+<link id="theme-link" rel="stylesheet" href="style2.css">
+<style>
+#headerTop, #headerTop * {
+  -webkit-animation: none !important;
+  animation: none !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+#headerTop::before { -webkit-animation: warnaWarniGlow 4s linear infinite !important; animation: warnaWarniGlow 4s linear infinite !important; }
+#headerTop .header-center { overflow: hidden; }
+#alamatWrapper, #alamatMasjid {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-align: center !important;
+}
+#headerTop .header-right { overflow: visible !important; }
+#logoKantor { display: inline-block !important; visibility: visible !important; }
+</style>
+</head>
+<body>
+
+<div id="headerTop">
+  <div id="jamDigital">
+    <span id="hDisplay">00</span><span class="kedip">:</span><span id="mDisplay">00</span>
+  </div>
+
+  <div class="header-center">
+    <div id="kantorName">
+      BERCA ENGINEERING INTERNATIONAL
+    </div>
+    <div id="alamatWrapper">
+      <div id="alamatMasjid">
+        Gedung CCM, 4th Floor, Jl. Cikini Raya Kec. Menteng, Jakarta
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <img id="logoKantor" src="Logo Berca.jpg" alt="Logo Berca">
+  </div>
+</div>
+
+<!-- ================= BAGIAN TENGAH UTAMA (GAMBAR) ================= -->
+<div class="main-content">
+  <div class="quote-box">
+    <img id="gambarTengah" src="kantor1.jpg" alt="Gambar Utama">
+  </div>
+</div>
+
+<!-- ================= FOOTER: JADWAL, COUNTDOWN, TEKS BERJALAN ================= -->
+<div class="footer-text">
+  <div class="jadwal" id="jadwalTable">
+    <div class="box imsak">
+      <span>IMSAK</span>
+      <strong id="imsak">--:--</strong>
+    </div>
+    <div class="box subuh">
+      <span>SUBUH</span>
+      <strong id="subuh">--:--</strong>
+    </div>
+    <div class="box dzuhur">
+      <span>DZUHUR</span>
+      <strong id="dzuhur">--:--</strong>
+    </div>
+    <div class="box ashar">
+      <span>ASHAR</span>
+      <strong id="ashar">--:--</strong>
+    </div>
+    <div class="box maghrib">
+      <span>MAGHRIB</span>
+      <strong id="maghrib">--:--</strong>
+    </div>
+    <div class="box isya">
+      <span>ISYA</span>
+      <strong id="isya">--:--</strong>
+    </div>
+  </div>
+
+  <!-- <div class="countdown" id="countdown">
+    Memuat...
+  </div> -->
+
+  <!--<div class="marquee">
+    <span>
+      Bekerja dengan aman, pulang dengan selamat
+    </span> -->
+  </div>
+</div>
+
+<audio id="adzanAudio" src="beep.mp3"></audio>
+
+
+<!-- ================= SCRIPT LOGIKA (ES5: aman untuk browser lama) ================= -->
+<script type="text/javascript">
+function dua(n) { return (n < 10 ? "0" : "") + n; }
+
+function trimStr(t) { return String(t == null ? "" : t).replace(/^\s+|\s+$/g, ""); }
+
+function setText(el, t) {
+  if (!el) return;
+  if (typeof el.textContent !== "undefined") { el.textContent = t; } else { el.innerText = t; }
+}
+
+function safePlay(media) {
+  try {
+    var p = media.play();
+    if (p && typeof p["catch"] === "function") { p["catch"](function () {}); }
+  } catch (e) {}
+}
+
+</script>
+
+<!-- ================= JAM DIGITAL: ambil dari jam komputer ================= -->
+<script type="text/javascript">
+function updateJam() {
+  var n = new Date();
+  setText(document.getElementById("hDisplay"), dua(n.getHours()));
+  setText(document.getElementById("mDisplay"), dua(n.getMinutes()));
+
+  // titik dua berkedip tiap detik lewat JavaScript
+  var kedip = document.querySelector("#jamDigital .kedip");
+  if (kedip) { kedip.style.visibility = (n.getSeconds() % 2 === 0) ? "visible" : "hidden"; }
+}
+updateJam();
+setInterval(updateJam, 1000);
+</script>
+
+
+<!-- ================= DATA JADWAL SHOLAT (jakt_2026.js) ================= -->
+<script type="text/javascript" src="jakt_2026.js"></script>
+<script type="text/javascript">
+function parseCSV(text) {
+  var raw = text.split(/\r?\n/);
+  var lines = [], i, k, c;
+  for (i = 0; i < raw.length; i++) {
+    if (trimStr(raw[i]) !== "") { lines.push(raw[i]); }
+  }
+  lines.shift(); // buang baris header
+
+  var out = [];
+  for (i = 0; i < lines.length; i++) {
+    var line = lines[i], cells = [], cur = "", q = false;
+    for (k = 0; k < line.length; k++) {
+      c = line.charAt(k);
+      if (c === '"') { q = !q; continue; }
+      if (c === ',' && !q) { cells.push(cur); cur = ""; continue; }
+      cur += c;
+    }
+    cells.push(cur);
+    for (k = 0; k < cells.length; k++) { cells[k] = trimStr(cells[k]); }
+    out.push(cells);
+  }
+  return out;
+}
+
+function pesanData(teks) {
+  setText(document.getElementById("countdown"), teks);
+}
+
+if (typeof rawData !== 'undefined') {
+  var rows = parseCSV(rawData);
+  var now0 = new Date();
+  var todayStr = dua(now0.getDate()) + "/" + dua(now0.getMonth() + 1) + "/" + now0.getFullYear();
+  var todayRow = null, ri;
+  for (ri = 0; ri < rows.length; ri++) {
+    if (rows[ri][0] && rows[ri][0].indexOf(todayStr) !== -1) { todayRow = rows[ri]; break; }
+  }
+
+  if (todayRow) {
+    setText(document.getElementById("imsak"),    todayRow[1]);
+    setText(document.getElementById("subuh"),    todayRow[2]);
+    setText(document.getElementById("dzuhur"),   todayRow[3]);
+    setText(document.getElementById("ashar"),    todayRow[4]);
+    setText(document.getElementById("maghrib"),  todayRow[5]);
+    setText(document.getElementById("isya"),     todayRow[6]);
+
+    window.jadwal = {
+      subuh:   todayRow[2],
+      dzuhur:  todayRow[3],
+      ashar:   todayRow[4],
+      maghrib: todayRow[5],
+      isya:    todayRow[6]
+    };
+  } else {
+    pesanData("JADWAL HARI INI (" + todayStr + ") TIDAK DITEMUKAN DI jakt_2026.js");
+  }
+} else {
+  pesanData("DATA JADWAL (jakt_2026.js) TIDAK TERMUAT");
+}
+</script>
+
+
+<!-- ================= COUNTDOWN KE WAKTU SHOLAT BERIKUTNYA ================= -->
+<!--<script type="text/javascript">
+var urutSholat = ["subuh", "dzuhur", "ashar", "maghrib", "isya"];
+
+function updateCountdown() {
+  if (!window.jadwal) return;
+  var now = new Date();
+  var i, p, target, nama = null, tgt = null;
+
+  for (i = 0; i < urutSholat.length; i++) {
+    p = window.jadwal[urutSholat[i]].split(/[:.]/);
+    target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(p[0], 10), parseInt(p[1], 10), 0);
+    if (target > now) { nama = urutSholat[i]; tgt = target; break; }
+  }
+  if (!tgt) {
+    // sudah lewat Isya: menuju Subuh besok
+    p = window.jadwal.subuh.split(/[:.]/);
+    tgt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, parseInt(p[0], 10), parseInt(p[1], 10), 0);
+    nama = "subuh";
+  }
+
+  var s = Math.floor((tgt - now) / 1000);
+  var h = Math.floor(s / 3600);
+  var m = Math.floor((s % 3600) / 60);
+  var d = s % 60;
+  setText(document.getElementById("countdown"),
+    "Menuju " + nama.toUpperCase() + " : " + dua(h) + ":" + dua(m) + ":" + dua(d));
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script> -->
+
+
+<!-- ================= SLIDESHOW GAMBAR (nonaktif; hapus komentar bila ingin dipakai) ================= -->
+
+<script type="text/javascript">
+var bg = ["kantor1.jpg","kantor2.jpg","kantor3.jpg","kantor4.jpg","kantor5.jpg"];
+var slideIdx = 0;
+
+setInterval(function () {
+  var imgTengah = document.getElementById('gambarTengah');
+  if (imgTengah) {
+    imgTengah.style.display = 'block';
+    imgTengah.setAttribute('src', bg[slideIdx]);
+  }
+  slideIdx = (slideIdx + 1) % bg.length;
+}, 15000);
+</script>
+<!-- ================= SUARA ADZAN OTOMATIS ================= -->
+<script type="text/javascript">
+var statusAdzan = {};
+var namaSholat = ["subuh","dzuhur","ashar","maghrib","isya"];
+
+setInterval(function () {
+  if (!window.jadwal) return;
+  var now = new Date();
+  var jamSekarang = dua(now.getHours()) + ":" + dua(now.getMinutes());
+  var i, w;
+  for (i = 0; i < namaSholat.length; i++) {
+    w = namaSholat[i];
+    if (window.jadwal[w] === jamSekarang && !statusAdzan[w]) {
+      statusAdzan[w] = true;
+      var audio = document.getElementById("adzanAudio");
+      if (audio) safePlay(audio);
+    }
+  }
+}, 1000);
+
+// reset status tiap tengah malam
+setInterval(function () {
+  var n = new Date();
+  if (n.getHours() === 0 && n.getMinutes() === 0) statusAdzan = {};
+}, 60000);
+</script>
+
+<!-- ================= ATUR AREA GAMBAR TENGAH SESUAI TINGGI HEADER & FOOTER ================= -->
+<script type="text/javascript">
+function aturTengah() {
+  var h = document.getElementById("headerTop");
+  var f = document.querySelector(".footer-text");
+  var m = document.querySelector(".main-content");
+  if (!h || !f || !m) return;
+  m.style.top = (h.offsetHeight + 20) + "px";
+  m.style.bottom = (f.offsetHeight + 10) + "px";
+}
+aturTengah();
+window.addEventListener("load", aturTengah, false);
+window.addEventListener("resize", aturTengah, false);
+setInterval(aturTengah, 2000);
+</script>
+
+<!-- ================= FULLSCREEN: klik mouse / tekan angka 1 ================= -->
+<script type="text/javascript">
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+            document.mozFullScreenElement || document.msFullscreenElement);
+}
+
+function masukFullscreen() {
+  var el = document.documentElement;
+  var f = el.requestFullscreen || el.webkitRequestFullscreen ||
+          el.mozRequestFullScreen || el.msRequestFullscreen;
+  if (f) {
+    try {
+      var p = f.call(el);
+      if (p && typeof p["catch"] === "function") { p["catch"](function () {}); }
+    } catch (e) {}
+  }
+}
+
+function keluarFullscreen() {
+  var f = document.exitFullscreen || document.webkitExitFullscreen ||
+          document.mozCancelFullScreen || document.msExitFullscreen;
+  if (f) {
+    try {
+      var p = f.call(document);
+      if (p && typeof p["catch"] === "function") { p["catch"](function () {}); }
+    } catch (e) {}
+  }
+}
+
+// Klik mouse di layar: masuk fullscreen
+document.addEventListener("click", function () {
+  if (!isFullscreen()) { masukFullscreen(); }
+}, false);
+
+// Tekan angka 1 (baris atas atau numpad): masuk/keluar fullscreen
+document.addEventListener("keydown", function (e) {
+  var k = e.keyCode || e.which;
+  if (k === 49 || k === 97) {
+    if (isFullscreen()) { keluarFullscreen(); } else { masukFullscreen(); }
+  }
+}, false);
+</script>
+
+</body>
+</html>
