@@ -33,7 +33,7 @@ body::before{
 /* ================= JADWAL SHOLAT ================= */
 .countdown{
   position:absolute;           
-  bottom:120px;                
+  bottom:75px;                
   left:10px;                  
   background:rgba(0,0,0,.55);
   padding:10px 14px;
