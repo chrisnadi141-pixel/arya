@@ -696,7 +696,7 @@ function updateTanggal() {
   var hijriMonths = ["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Sya'ban","Ramadhan","Syawal","Dzulqaidah","Dzulhijjah"];
   var hd = 0, hm = 0, hy = 0;
   try {
-    var fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' });
+    var fmt = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' });
     if (fmt.formatToParts) {
       var parts = fmt.formatToParts(n), k;
       for (k = 0; k < parts.length; k++) {
