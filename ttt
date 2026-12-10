@@ -255,7 +255,7 @@ body {
   background: rgba(255,255,255,.25);
 }
 </style>
-<link id="theme-link" rel="stylesheet" href="style-S.css">
+<link id="theme-link" rel="stylesheet" href="style2.css">
 </head>
 <body>
 
@@ -473,10 +473,10 @@ body {
   function doToggleTheme() {
     const theme = document.getElementById("theme-link");
     if (theme) {
-      if (theme.getAttribute("href") === "style2a.css") {
+      if (theme.getAttribute("href") === "style2.css") {
         theme.setAttribute("href", "style-S.css");
       } else {
-        theme.setAttribute("href", "style2a.css");
+        theme.setAttribute("href", "style2.css");
       }
     }
   }
