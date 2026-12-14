@@ -819,7 +819,7 @@ var sholatJudul = "WAKTU SHOLAT"; // Jumat Dzuhur diganti "WAKTU KHUTBAH JUMAT"
 var DURASI_SHOLAT = 5 * 60 * 1000; // 5 menit
 var DURASI_KHUTBAH = 10 * 60 * 1000; // 10 menit, khusus WAKTU KHUTBAH JUMAT
 var IQOMAH_DETIK = {
-  Subuh:   720,   // 12 menit
+  Subuh:   780,   // 13 menit
   Dzuhur:  360,   // 6 menit
   Ashar:   480,   // 8 menit
   Maghrib: 300,   // 5 menit
