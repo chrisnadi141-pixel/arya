@@ -326,24 +326,28 @@ body {
 #tanggalDisplay { display: block !important; visibility: visible !important; }
 </style>
 <style>
-/* AUTO LANDSCAPE: jika layar portrait, seluruh tampilan diputar 90 derajat (seperti Pak.html) */
-@media screen and (orientation: portrait) {
-  html { background: #000; overflow: hidden; width: 100vw; height: 100vh; }
-  body {
-    position: fixed !important;
-    top: 0; left: 100vw;
-    width: 100vh !important;
-    height: 100vw !important;
-    transform: rotate(90deg);
-    -webkit-transform: rotate(90deg);
-    transform-origin: top left;
-    -webkit-transform-origin: top left;
-    overflow: hidden;
-  }
-  /* unit vw/vh di dalam body yang sudah diputar harus ditukar */
-  .overlay { width: 100% !important; height: 100% !important; }
-  .overlay-note { max-width: 80% !important; }
+/* AUTO LANDSCAPE + SKALA HP: tampilan dirancang 1280px lebar (ukuran TV), lalu diskalakan
+   (dan diputar bila HP portrait) agar proporsional di layar apa pun. Diatur oleh script fitLayar() di bawah. */
+html { background: #000; overflow: hidden; width: 100%; height: 100%; }
+body {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  transform-origin: 0 0;
+  -webkit-transform-origin: 0 0;
 }
+/* unit vw/vh di dalam body yang diskalakan harus mengikuti body */
+.overlay { width: 100% !important; height: 100% !important; }
+.overlay-note { max-width: 80% !important; }
+/* ===== PEMBAGIAN HEADER (HP): jam 20% | nama masjid 42% | tanggal 38%, tanggal lebih besar ===== */
+#headerTop { grid-template-columns: 20% 42% 38% !important; padding: 10px 22px; }
+#headerTop > #jamDigital { width: 20%; }
+#headerTop > .header-center { width: 42%; }
+#headerTop > .header-right { width: 38%; }
+#headerTop .header-right { text-align: right; padding-left: 10px; }
+#tanggalDisplay { font-size: 2.1rem !important; font-weight: 700; line-height: 1.25 !important; white-space: nowrap; }
+#tanggalDisplay span { font-size: 1.55rem !important; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1063,7 +1067,7 @@ updateHariBesar();
 function posisiHariBesar() {
   var hb = document.getElementById("hariBesarBox");
   var hd = document.getElementById("headerTop");
-  if (hb && hd) hb.style.top = (hd.getBoundingClientRect().bottom + 12) + "px";
+  if (hb && hd) hb.style.top = (hd.offsetTop + hd.offsetHeight + 12) + "px";
 }
 posisiHariBesar();
 setInterval(posisiHariBesar, 1000);
@@ -1114,5 +1118,27 @@ setInterval(function () {
 }, 60000);
 </script>
 
+<script>
+// Skala & rotasi otomatis agar proporsional di HP (landscape/portrait)
+function fitLayar() {
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var portrait = vh > vw;
+  var W = portrait ? vh : vw;      // lebar efektif (sisi panjang)
+  var H = portrait ? vw : vh;      // tinggi efektif (sisi pendek)
+  var DW = 1280;                   // lebar desain (setara layar TV)
+  var DH = Math.round(DW * H / W); // tinggi desain mengikuti rasio layar HP
+  var k = W / DW;
+  var b = document.body;
+  b.style.width = DW + "px";
+  b.style.height = DH + "px";
+  var t = portrait ? "translate(" + vw + "px,0) rotate(90deg) scale(" + k + ")" : "scale(" + k + ")";
+  b.style.transform = t;
+  b.style.webkitTransform = t;
+  if (typeof posisiHariBesar === "function") { posisiHariBesar(); }
+}
+window.addEventListener("resize", fitLayar);
+window.addEventListener("orientationchange", function () { setTimeout(fitLayar, 150); });
+fitLayar();
+</script>
 </body>
 </html>
