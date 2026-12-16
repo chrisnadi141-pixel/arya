@@ -241,7 +241,12 @@ body {
 .overlay-content { text-align: center; color: white; position: relative; z-index: 1000000; }
 #universalOverlay .overlay-content { display:flex; flex-direction:column; align-items:center; }
 #sholatOverlay .overlay-content { display:flex; flex-direction:column; align-items:center; gap:20px; }
-#sholatOverlay .sholat-title { font-size: 6rem; font-weight: 900; letter-spacing: 8px; color:#fff; text-shadow: 0 0 30px rgba(0,0,0,1); }
+#sholatOverlay .sholat-title { font-size: 6rem; font-weight: 900; letter-spacing: 8px; color:#fff; text-shadow: 0 0 30px rgba(0,0,0,1); animation: kedipSholat 1s steps(1, end) infinite; }
+@keyframes kedipSholat {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
 #sholatOverlay .sholat-clock { font-size: 7rem; font-weight: 900; color:#ffd966; text-shadow: 0 0 30px rgba(0,0,0,1); }
 .countdown-large { font-size: 8rem; font-weight: 900; color: #ffffff; text-shadow: 0 0 30px rgba(0,0,0,1); }
 .overlay-text { font-size: 3rem; font-weight: bold; letter-spacing: 5px; }
@@ -819,11 +824,11 @@ var sholatJudul = "WAKTU SHOLAT"; // Jumat Dzuhur diganti "WAKTU KHUTBAH JUMAT"
 var DURASI_SHOLAT = 5 * 60 * 1000; // 5 menit
 var DURASI_KHUTBAH = 10 * 60 * 1000; // 10 menit, khusus WAKTU KHUTBAH JUMAT
 var IQOMAH_DETIK = {
-  Subuh:   780,   // 13 menit
+  Subuh:   720,   // 12 menit
   Dzuhur:  360,   // 6 menit
   Ashar:   480,   // 8 menit
   Maghrib: 300,   // 5 menit
-  Isya:    420    // 7 menit
+  Isya:    360    // 6 menit
 };
 var IQOMAH_DEFAULT_DETIK = 480;
 var iqomahSudahMulai = {};   // penanda adzan/iqomah yang sudah dijalankan hari ini

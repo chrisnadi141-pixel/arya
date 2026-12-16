@@ -241,7 +241,12 @@ body {
 .overlay-content { text-align: center; color: white; position: relative; z-index: 1000000; }
 #universalOverlay .overlay-content { display:flex; flex-direction:column; align-items:center; }
 #sholatOverlay .overlay-content { display:flex; flex-direction:column; align-items:center; gap:20px; }
-#sholatOverlay .sholat-title { font-size: 6rem; font-weight: 900; letter-spacing: 8px; color:#fff; text-shadow: 0 0 30px rgba(0,0,0,1); }
+#sholatOverlay .sholat-title { font-size: 6rem; font-weight: 900; letter-spacing: 8px; color:#fff; text-shadow: 0 0 30px rgba(0,0,0,1); animation: kedipSholat 1s steps(1, end) infinite; }
+@keyframes kedipSholat {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
 #sholatOverlay .sholat-clock { font-size: 7rem; font-weight: 900; color:#ffd966; text-shadow: 0 0 30px rgba(0,0,0,1); }
 .countdown-large { font-size: 8rem; font-weight: 900; color: #ffffff; text-shadow: 0 0 30px rgba(0,0,0,1); }
 .overlay-text { font-size: 3rem; font-weight: bold; letter-spacing: 5px; }
