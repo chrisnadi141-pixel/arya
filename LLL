@@ -599,7 +599,7 @@ setInterval(() => {
 }, 1000);  
 </script>
 
-<script src="sudi_2026.js"></script>
+<script src="sudi_2027.js"></script>
 <script>
 function parseCSV(text){
   const lines = text.split(/\r?\n/).filter(l=>l.trim()!=="");
@@ -812,7 +812,7 @@ updateHariBesar();
 // "menuju adzan", maupun saat "menuju adzan"/"menuju iqomah" (isNearAdzan). Sebelumnya slideshow
 // tetap jalan tiap 15 detik dan memanggil stopStreaming(), sehingga live streaming yang baru saja
 // dinyalakan otomatis langsung mati lagi digantikan gambar.
-const bg = ["pengumuman3.jpg","pengumuman5.jpg","pengumuman6.jpg","pengumuman7.jpg","imam.jpg"];
+const bg = ["pengumuman1.jpg","pengumuman2.jpg","pengumuman3.jpg","pengumuman5.jpg","pengumuman6.jpg","pengumuman7.jpg","imam.jpg"];
 let i = 0;
 
 setInterval(() => {
