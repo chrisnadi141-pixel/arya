@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Display Jadwal Sholat - Masjid Jami' Baitul Muttaqin</title>
+<style>
+@keyframes warnaWarniGlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes blink { to { visibility: hidden; } }
+@keyframes alamatJalan { from{transform:translateX(0)} to{transform:translateX(-100%)} }
+
+/* AUTO ROTATE: HP portrait diputar 90 derajat agar selalu landscape (diatur fitLayar()) */
+html { background:#000; overflow:hidden; width:100%; height:100%; }
+body {
+  position: fixed; top:0; left:0; margin:0; padding:0; overflow:hidden;
+  transform-origin: 0 0; -webkit-transform-origin: 0 0;
+  box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between;
+  color:white; font-family:Arial,sans-serif; text-shadow:1px 2px 4px rgba(0,0,0,.7);
+  background-color:#00ff00;
+}
+:root { --hh: calc(19 * var(--u, 1vh)); }   /* tinggi header */
+
+/* HEADER */
+#headerTop {
+  position:relative; z-index:1; display:grid; grid-template-columns:25% 50% 25%; align-items:center;
+  height:var(--hh); padding:0 2vw; border-radius:12px; box-sizing:border-box; width:100%;
+  background:rgba(0,0,0,.45); flex-shrink:0;
+}
+#headerTop::before {
+  content:''; position:absolute; inset:-4px; z-index:-1; border-radius:16px;
+  background:linear-gradient(90deg,#4285f4,#9b51e0,#e91e63,#00d2ff,#4285f4);
+  background-size:300% 300%; animation:warnaWarniGlow 4s linear infinite;
+  box-shadow:0 0 25px rgba(155,81,224,.5);
+}
+#jamDigital { font-size:calc(12 * var(--u, 1vh)); font-weight:900; color:white; text-shadow:0 0 15px rgba(0,255,255,.9); line-height:1; }
+.kedip { animation:blink 1s steps(2,start) infinite; }
+.header-center { text-align:center; min-width:0; overflow:hidden; }
+#masjidName { font-size:calc(5.6 * var(--u, 1vh)); font-weight:900; line-height:1.1; }
+#alamatWrapper { overflow:hidden; white-space:nowrap; margin-top:calc(.8 * var(--u, 1vh)); width:100%; }
+#alamatMasjid { display:inline-block; padding-left:100%; animation:alamatJalan 18s linear infinite; font-size:calc(3.6 * var(--u, 1vh)); color:#ffeeaa; }
+.header-right { text-align:right; min-width:0; }
+#tanggalDisplay { font-size:calc(4.8 * var(--u, 1vh)); line-height:1.2; }
+#hijriDisplay { font-size:calc(3.8 * var(--u, 1vh)); color:#ffd966; line-height:1.2; }
+
+/* GAMBAR UTAMA */
+.main-content {
+  position:fixed; left:0; right:0; top:calc(var(--hh) + 14px); bottom:75px;
+  display:flex; justify-content:center; align-items:center; padding:0 20px; box-sizing:border-box; z-index:5;
+}
+.quote-box {
+  position:relative; z-index:1; width:100%; max-width:1280px; height:100%;
+  border-radius:25px; box-shadow:0 10px 30px rgba(0,0,0,.3); background:#1a1a1e;
+}
+.quote-box::before {
+  content:''; position:absolute; inset:-6px; z-index:-1; border-radius:33px;
+  background:linear-gradient(135deg,#FFD700,#B8860B,#FFECB3,#FFD700);
+  box-shadow:0 0 25px rgba(255,215,0,.55);
+}
+.quote-box img { width:100%; height:100%; object-fit:fill; display:block; border-radius:35px; }
+
+.footer-text { background:rgba(0,0,0,.85); padding-top:5px; z-index:10; flex-shrink:0; }
+
+/* OVERLAY ADZAN / IQOMAH / JUMAT */
+.overlay { position:fixed; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; z-index:999999; }
+.overlay-bg { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.85); z-index:-1; }
+.overlay img { position:absolute; width:100%; height:100%; object-fit:cover; filter:brightness(.4); z-index:-1; }
+.overlay-content { text-align:center; color:white; position:relative; z-index:1000000; }
+.countdown-large { font-size:8rem; font-weight:900; color:#fff; text-shadow:0 0 30px rgba(0,0,0,1); }
+.overlay-text { font-size:3rem; font-weight:bold; letter-spacing:5px; }
+
+/* Portrait (diputar): ukuran footer dari kc.css (vh) dihitung ulang mengikuti sisi pendek layar */
+html.portrait { --fh: calc(15 * var(--u, 1vh)); }
+html.portrait .footer-text { padding: calc(.8 * var(--u, 1vh)) 10px !important; }
+html.portrait .box { padding: calc(.4 * var(--u, 1vh)) 0 !important; }
+html.portrait .box span { font-size: calc(3.8 * var(--u, 1vh)) !important; }
+html.portrait .box strong { font-size: calc(6.5 * var(--u, 1vh)) !important; }
+html.portrait .countdown { padding: calc(.6 * var(--u, 1vh)) 10px !important; font-size: calc(3.6 * var(--u, 1vh)) !important; }
+</style>
+<link rel="stylesheet" href="kc.css">
+</head>
+<body>
+
+<div id="headerTop">
+  <div id="jamDigital"><span id="hDisplay">00</span><span class="kedip">:</span><span id="mDisplay">00</span></div>
+  <div class="header-center">
+    <div id="masjidName">MASJID JAMI'<br>BAITUL MUTTAQIN</div>
+    <div id="alamatWrapper"><div id="alamatMasjid">Kp. MASJID, Kel. JOMBANG, CIPUTAT, TANGSEL</div></div>
+  </div>
+  <div class="header-right">
+    <div id="tanggalDisplay"></div>
+    <div id="hijriDisplay"></div>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="quote-box">
+    <img id="gambarTengah" src="nabawi1.jpg" alt="Gambar Utama">
+  </div>
+</div>
+
+<div class="footer-text">
+  <div class="jadwal">
+    <div class="box imsak"><span>IMSAK</span><strong id="imsak">--:--</strong></div>
+    <div class="box subuh"><span>SUBUH</span><strong id="subuh">--:--</strong></div>
+    <div class="box dzuhur"><span>DZUHUR</span><strong id="dzuhur">--:--</strong></div>
+    <div class="box ashar"><span>ASHAR</span><strong id="ashar">--:--</strong></div>
+    <div class="box maghrib"><span>MAGHRIB</span><strong id="maghrib">--:--</strong></div>
+    <div class="box isya"><span>ISYA</span><strong id="isya">--:--</strong></div>
+  </div>
+  <div class="countdown" id="countdown">Memuat...</div>
+</div>
+
+<audio id="adzanAudio" src="beep.mp3"></audio>
+<audio id="beepAudio" src="beep.mp3"></audio>
+
+<div id="universalOverlay" class="overlay">
+  <div class="overlay-bg"></div>
+  <img src="iqomah.jpg" alt="" style="display:none;" id="imgIqomahBg">
+  <div class="overlay-content">
+    <div id="overlayCountdown" class="countdown-large">00:00</div>
+    <div id="overlayStatus" class="overlay-text">MENUJU ADZAN</div>
+  </div>
+</div>
+
+<div id="jumatOverlay" class="overlay">
+  <div class="overlay-bg"></div>
+  <div class="overlay-content">
+    <div id="jumatCountdown" class="countdown-large">00:00</div>
+    <div class="overlay-text">KHUTBAH AKAN DIMULAI</div>
+  </div>
+</div>
+
+<script src="sudi_2027.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+/* ===== AUTO ROTATE: HP portrait diputar jadi landscape; HP landscape tidak berubah ===== */
+function fitLayar() {
+  var vw = innerWidth, vh = innerHeight, portrait = vh > vw;
+  var W = portrait ? vh : vw, H = portrait ? vw : vh, b = document.body, root = document.documentElement;
+  b.style.width = W + "px";
+  b.style.height = H + "px";
+  root.style.setProperty("--u", (H / 100) + "px");   // 1% tinggi efektif (= 1vh saat landscape)
+  root.classList.toggle("portrait", portrait);
+  b.style.transform = b.style.webkitTransform = portrait ? "translate(" + vw + "px,0) rotate(90deg)" : "none";
+}
+addEventListener("resize", fitLayar);
+addEventListener("orientationchange", function () { setTimeout(fitLayar, 150); });
+fitLayar();
+
+var isNearAdzan = false;
+
+/* ===== FULLSCREEN: sentuh layar atau tekan Enter ===== */
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+  else document.exitFullscreen();
+}
+document.addEventListener('click', toggleFullscreen);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') toggleFullscreen();
+});
+
+/* ===== JAM, TANGGAL, HIJRIAH ===== */
+var HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var HIJRI = ["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Sya'ban","Ramadhan","Syawal","Dzulqaidah","Dzulhijjah"];
+var hijriFmt = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' });
+
+setInterval(function () {
+  var n = new Date();
+  $("hDisplay").textContent = String(n.getHours()).padStart(2, '0');
+  $("mDisplay").textContent = String(n.getMinutes()).padStart(2, '0');
+  $("tanggalDisplay").textContent = HARI[n.getDay()] + ", " + n.getDate() + " " + BULAN[n.getMonth()] + " " + n.getFullYear();
+  var p = hijriFmt.formatToParts(n), g = function (t) { return p.find(function (x) { return x.type === t; }).value; };
+  $("hijriDisplay").textContent = g('day') + " " + HIJRI[g('month') - 1] + " " + g('year') + " H";
+}, 1000);
+
+/* ===== JADWAL SHOLAT DARI sudi_2027.js ===== */
+(function () {
+  if (typeof rawData === 'undefined') return;
+  var rows = rawData.split(/\r?\n/).filter(function (l) { return l.trim() !== ""; });
+  rows.shift();
+  rows = rows.map(function (line) {
+    var cells = [], v = "", q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === '"') { q = !q; continue; }
+      if (c === ',' && !q) { cells.push(v); v = ''; continue; }
+      v += c;
+    }
+    cells.push(v);
+    return cells.map(function (c) { return c.trim(); });
+  });
+  var n = new Date(), pad = function (x) { return String(x).padStart(2, '0'); };
+  var today = pad(n.getDate()) + "/" + pad(n.getMonth() + 1) + "/" + n.getFullYear();
+  var r = rows.filter(function (x) { return x[0].indexOf(today) !== -1; })[0];
+  if (!r) return;
+  ["imsak","subuh","dzuhur","ashar","maghrib","isya"].forEach(function (k, i) { $(k).textContent = r[i + 1]; });
+  window.jadwal = { subuh:r[2], dzuhur:r[3], ashar:r[4], maghrib:r[5], isya:r[6] };
+})();
+
+/* ===== HITUNG MUNDUR, MENUJU ADZAN, IQOMAH ===== */
+var modeIqomahActive = false, statusAdzan = {};
+
+function updateCountdown() {
+  if (!window.jadwal) return;
+  var now = new Date(), hariIni = now.getDay();
+  var list = [
+    { n:"Subuh", t:jadwal.subuh }, { n:"Dzuhur", t:jadwal.dzuhur }, { n:"Ashar", t:jadwal.ashar },
+    { n:"Maghrib", t:jadwal.maghrib }, { n:"Isya", t:jadwal.isya }
+  ];
+  var next = null;
+  list.forEach(function (j) {
+    var hm = j.t.split(":");
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(hm[0]), parseInt(hm[1]), 0);
+    if (d > now && !next) next = { n:j.n, d:d };
+  });
+  if (!next) {
+    var s = jadwal.subuh.split(":");
+    next = { n:"Subuh", d:new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, parseInt(s[0]), parseInt(s[1]), 0) };
+  }
+
+  var diff = next.d - now, totalDetik = Math.floor(diff / 1000);
+  var h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+  var m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+  var s2 = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  $("countdown").textContent = next.n.toUpperCase() + " : " + h + ":" + m + ":" + s2;
+
+  var overlay = $("universalOverlay"), overlayCD = $("overlayCountdown"), overlayStatus = $("overlayStatus");
+  var imgBg = $("imgIqomahBg"), jumatOverlay = $("jumatOverlay"), jumatCD = $("jumatCountdown");
+
+
+  // Iqomah berjalan
+  if (modeIqomahActive) {
+    isNearAdzan = true;
+    var sisa = window.iqomahEnd - Date.now();
+    if (sisa > 0) {
+      overlay.style.display = "flex";
+      jumatOverlay.style.display = "none";
+      imgBg.style.display = "block";
+      overlayStatus.textContent = "MENJELANG IQOMAH";
+      overlayStatus.style.color = "white";
+      overlayCD.textContent = String(Math.floor(sisa / 60000)).padStart(2, "0") + ":" + String(Math.floor((sisa % 60000) / 1000)).padStart(2, "0");
+    } else {
+      overlay.style.display = "none";
+      modeIqomahActive = false;
+      isNearAdzan = false;
+    }
+    return;
+  }
+
+  if (totalDetik <= 300 && totalDetik > 0) {          // 5 menit sebelum adzan
+    isNearAdzan = true;
+    if (hariIni === 5 && next.n === "Dzuhur") {
+      jumatOverlay.style.display = "flex";
+      overlay.style.display = "none";
+      jumatCD.textContent = m + ":" + s2;
+    } else {
+      overlay.style.display = "flex";
+      jumatOverlay.style.display = "none";
+      imgBg.style.display = "block";
+      overlayStatus.textContent = "MENUJU ADZAN";
+      overlayCD.textContent = m + ":" + s2;
+      overlayCD.style.color = "white";
+    }
+  } else if (totalDetik <= 0 && totalDetik >= -5) {   // tepat waktu adzan
+    isNearAdzan = true;
+    $("beepAudio").play().catch(function () {});
+    if (hariIni === 5 && next.n === "Dzuhur") {
+      modeIqomahActive = false;
+      jumatOverlay.style.display = "flex";
+      overlay.style.display = "none";
+    } else {
+      modeIqomahActive = true;
+      window.iqomahEnd = Date.now() + 480000;         // iqomah 8 menit
+    }
+  } else {
+    overlay.style.display = "none";
+    jumatOverlay.style.display = "none";
+    isNearAdzan = false;
+  }
+}
+setInterval(updateCountdown, 1000);
+
+/* ===== SLIDESHOW GAMBAR (berhenti saat adzan/iqomah) ===== */
+var bg = ["pengumuman1.jpg?v=1","pengumuman2.jpg?v=1","pengumuman3.jpg?v=1","pengumuman5.jpg?v=1","pengumuman6.jpg?v=1","pengumuman7.jpg?v=1","imam.jpg?v=1"], bgIdx = 0;
+setInterval(function () {
+  if (isNearAdzan) return;
+  $('gambarTengah').setAttribute('src', bg[bgIdx]);
+  bgIdx = (bgIdx + 1) % bg.length;
+}, 15000);
+
+/* ===== SUARA ADZAN TEPAT WAKTU ===== */
+setInterval(function () {
+  if (!window.jadwal) return;
+  var n = new Date(), jam = String(n.getHours()).padStart(2, '0') + ":" + String(n.getMinutes()).padStart(2, '0');
+  ["subuh","dzuhur","ashar","maghrib","isya"].forEach(function (w) {
+    if (jadwal[w] === jam && !statusAdzan[w]) {
+      statusAdzan[w] = true;
+      $("adzanAudio").play().catch(function () {});
+    }
+  });
+  if (n.getHours() === 0 && n.getMinutes() === 0) statusAdzan = {};
+}, 1000);
+</script>
+</body>
+</html>

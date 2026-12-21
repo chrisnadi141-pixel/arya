@@ -164,7 +164,7 @@ body {
 #jamDigital {
   font-size: 3.5rem;
   font-weight: 900;
-  color: #e53935;
+  color: white;
   text-shadow: 0 0 15px rgba(0,255,255,.9);
   line-height: 1;
 }
@@ -409,6 +409,7 @@ body {
     streamingModeActive = false;
   }
 
+
   // Fungsi murni untuk MENYALAKAN streaming (dipakai oleh toggle manual maupun auto-trigger)
   function startStreaming() {
     const video = document.getElementById('streamVideo');
@@ -431,6 +432,7 @@ body {
     }
   }
 
+
   function toggleStreaming() {
     if (isNearAdzan) return;
 
@@ -444,6 +446,7 @@ body {
       startStreaming();
     }
   }
+
 
   // ===== Fungsi-fungsi aksi (dipakai bareng oleh keyboard & tombol mouse/box) =====
 
@@ -471,6 +474,7 @@ body {
     }
   }
 
+
   function doPengumuman5() {
     if (isNearAdzan) return;
     stopStreaming();
@@ -495,6 +499,7 @@ body {
       }
     }
   }
+
 
   function doToggleTheme() {
     const theme = document.getElementById("theme-link");
@@ -581,6 +586,7 @@ setInterval(() => {
   if(tanggalDisplay) {
      tanggalDisplay.textContent = `${hari[n.getDay()]}, ${n.getDate()} ${bulan[n.getMonth()]} ${n.getFullYear()}`;
   }
+
 
   const hijriMonths = ["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Sya'ban","Ramadhan","Syawal","Dzulqaidah","Dzulhijjah"];
 
