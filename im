@@ -248,8 +248,8 @@ body {
   100% { opacity: 1; }
 }
 #sholatOverlay .sholat-clock { font-size: 7rem; font-weight: 900; color:#ffd966; text-shadow: 0 0 30px rgba(0,0,0,1); }
-.countdown-large { font-size: 8rem; font-weight: 900; color: #00e676; text-shadow: 0 0 30px rgba(0,0,0,1); }
-.overlay-text { font-size: 3rem; font-weight: bold; letter-spacing: 5px; color:#00e676; }
+.countdown-large { font-size: 8rem; font-weight: 900; color: #ffffff; text-shadow: 0 0 30px rgba(0,0,0,1); }
+.overlay-text { font-size: 3rem; font-weight: bold; letter-spacing: 5px; color:#ffffff; }
 .overlay-note { display:none; margin-top: 30px; max-width: 80vw; font-size: 2.2rem; font-weight: bold; line-height: 1.4; color:#ffd966; text-shadow: 0 0 20px rgba(0,0,0,1); }
 
 /* ================= BOX TOMBOL REMOTE (untuk TV/remote tanpa tombol angka) =================
@@ -825,7 +825,7 @@ var sholatJudul = "WAKTU SHOLAT"; // Jumat Dzuhur diganti "WAKTU KHUTBAH JUMAT"
 var DURASI_SHOLAT = 5 * 60 * 1000; // 5 menit
 var DURASI_KHUTBAH = 20 * 60 * 1000; // 10 menit, khusus WAKTU KHUTBAH JUMAT
 var IQOMAH_DETIK = {
-  Subuh:   780,   // 13 menit
+  Subuh:   720,   // 12 menit
   Dzuhur:  360,   // 6 menit
   Ashar:   480,   // 8 menit
   Maghrib: 300,   // 5 menit
@@ -965,7 +965,7 @@ function updateCountdown() {
       overlayStatus.style.order = "-1";
       overlayStatus.style.marginBottom = "10px";
       if (overlayNote) overlayNote.style.display = "block";
-      overlayStatus.style.color = "#00e676";
+      overlayStatus.style.color = "#ffffff";
       overlayStatus.style.fontSize = "3rem";
 
       var im = dua(Math.floor(sisa / 60000));
@@ -999,11 +999,11 @@ function updateCountdown() {
       if (imgIqomahBg) imgIqomahBg.style.display = "block";
       setText(overlayStatus, "MENUJU ADZAN");
       overlayStatus.style.order = "0";
-      overlayStatus.style.color = "#00e676";
+      overlayStatus.style.color = "#ffffff";
       overlayStatus.style.marginBottom = "0";
       if (overlayNote) overlayNote.style.display = "none";
       setText(overlayCD, m + ":" + s);
-      overlayCD.style.color = "#00e676";
+      overlayCD.style.color = "#ffffff";
     }
   }
   else {
