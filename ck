@@ -823,7 +823,7 @@ var IQOMAH_DETIK = {
   Subuh:   720,   // 12 menit
   Dzuhur:  360,   // 6 menit
   Ashar:   480,   // 8 menit
-  Maghrib: 300,   // 5 menit
+  Maghrib: 360,   // 6 menit
   Isya:    420    // 7 menit
 };
 var IQOMAH_DEFAULT_DETIK = 480;
@@ -1034,7 +1034,7 @@ function updateHariBesar() {
     if (s < sel) { sel = s; dekat = h; }
   }
   var hbText = document.getElementById("hariBesarText");
-  if (hbText && dekat) setText(hbText, dekat.n + " — " + sel + " hari");
+  if (hbText && dekat) setText(hbText, dekat.n + " — " + sel + " hari lagi");
 }
 updateHariBesar();
 </script>
