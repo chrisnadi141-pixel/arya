@@ -212,9 +212,6 @@ body {
   max-width: 100%;
   box-sizing: border-box;
   margin-top: 4px;
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: rgba(0,0,0,.55);
   line-height: 1.2;
   font-size: 1rem;
   font-weight: 600;
@@ -364,8 +361,8 @@ body {
     <video id="streamVideo" controls playsinline></video>
     <div class="quote-overlay-text" id="quoteOverlay">
       <marquee behavior="scroll" direction="left" scrollamount="8">
-        BAGI JAMAAH KP.MASJID RW.03 YG MAU SEDEKAH UNTUK ACARA PENGAJIAN
-         TIAP AHAD PAGI, BAIK BERUPA UANG ATAU MAKANAN BISA MENGHUBUNGI PENGURUS/PANITIA MASJID
+        Hadiri majelis malam jumat dengan acara baca Yasin, tahlil dan doa, dan selepas 
+        sholat isya di lanjutkan dengan membaca maulid barzanji dan hadroh anak anak Ustadz Ende
       </marquee>
     </div>
   </div>
