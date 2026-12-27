@@ -819,7 +819,7 @@ var DURASI_KHUTBAH = 20 * 60 * 1000; // 10 menit, khusus WAKTU KHUTBAH JUMAT
 var IQOMAH_DETIK = {
   Subuh:   720,   // 12 menit
   Dzuhur:  360,   // 6 menit
-  Ashar:   480,   // 8 menit
+  Ashar:   420,   // 7 menit
   Maghrib: 360,   // 6 menit
   Isya:    420    // 7 menit
 };
