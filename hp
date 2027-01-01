@@ -75,6 +75,11 @@ html.portrait .box { padding: calc(.4 * var(--u, 1vh)) 0 !important; }
 html.portrait .box span { font-size: calc(3.8 * var(--u, 1vh)) !important; }
 html.portrait .box strong { font-size: calc(6.5 * var(--u, 1vh)) !important; }
 html.portrait .countdown { padding: calc(.6 * var(--u, 1vh)) 10px !important; font-size: calc(3.6 * var(--u, 1vh)) !important; }
+
+/* TOMBOL 6: video short */
+#btnShort { position:absolute; left:30px; top:50%; transform:translateY(-50%); z-index:100; width:48px; height:48px; border-radius:12px;
+  border:2px solid #FFD700; background:rgba(0,0,0,.65); color:#fff; font-size:24px; font-weight:bold; cursor:pointer; }
+#btnShort.sembunyi { visibility:hidden; }
 </style>
 <link rel="stylesheet" href="kc.css">
 </head>
@@ -97,6 +102,8 @@ html.portrait .countdown { padding: calc(.6 * var(--u, 1vh)) 10px !important; fo
     <img id="gambarTengah" src="nabawi1.jpg" alt="Gambar Utama">
   </div>
 </div>
+
+<button type="button" id="btnShort" title="Video Short">6</button>
 
 <div class="footer-text">
   <div class="jadwal">
@@ -159,6 +166,32 @@ document.addEventListener('click', toggleFullscreen);
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') toggleFullscreen();
 });
+
+/* ===== TOMBOL 6: BUKA VIDEO YOUTUBE SHORTS ===== */
+var LINK_SHORT = 'https://youtube.com/shorts/bBKIky6NrsU?is=n5bsnyWqTlEYUhpv';
+
+function bukaShort() {
+  if (isNearAdzan) return;
+  var w = window.open(LINK_SHORT, '_blank');
+  if (w) { w.opener = null; } else { window.location.href = LINK_SHORT; }
+}
+$('btnShort').addEventListener('click', function (e) {
+  e.stopPropagation();   // jangan ikut memicu fullscreen
+  bukaShort();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === '6' && !e.repeat) bukaShort();
+});
+
+/* tombol sembunyi setelah 5 detik, muncul lagi saat layar disentuh */
+var timerTombol;
+function tampilTombol() {
+  $('btnShort').classList.remove('sembunyi');
+  clearTimeout(timerTombol);
+  timerTombol = setTimeout(function () { $('btnShort').classList.add('sembunyi'); }, 5000);
+}
+['mousemove', 'touchstart', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, tampilTombol); });
+tampilTombol();
 
 /* ===== JAM, TANGGAL, HIJRIAH ===== */
 var HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
