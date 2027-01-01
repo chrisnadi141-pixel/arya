@@ -490,6 +490,7 @@ function stopStreaming() {
 
 // Menyalakan streaming (dipakai toggle manual dan auto-trigger)
 function startStreaming() {
+  tutupShort();
   var video = document.getElementById('streamVideo');
   var imgTengah = document.getElementById('gambarTengah');
   video.style.display = 'block';
@@ -542,6 +543,7 @@ function toggleFullscreen() {
 
 function doPengumuman3() {
   if (isNearAdzan) return;
+  tutupShort();
   stopStreaming();
   var imgTengah = document.getElementById('gambarTengah');
   if (imgTengah) {
@@ -552,6 +554,7 @@ function doPengumuman3() {
 
 function doPengumuman5() {
   if (isNearAdzan) return;
+  tutupShort();
   stopStreaming();
   var imgTengah = document.getElementById('gambarTengah');
   if (imgTengah) {
@@ -561,14 +564,40 @@ function doPengumuman5() {
 }
 
 // Tombol 6: buka video YouTube Shorts
-var LINK_SHORT = 'https://youtube.com/shorts/bBKIky6NrsU?is=n5bsnyWqTlEYUhpv';
+var ID_SHORT = 'bBKIky6NrsU';
+
+function tutupShort() {
+  var f = document.getElementById('shortVideo');
+  if (f) { f.parentNode.removeChild(f); }   // dihapus supaya suara ikut berhenti
+}
 
 function doBukaShort() {
+  if (document.getElementById('shortVideo')) { tutupShort(); return; }   // tekan 6 lagi = tutup
   if (isNearAdzan) return;
   stopStreaming();
-  var w = window.open(LINK_SHORT, '_blank');
-  if (w) { w.opener = null; } else { window.location.href = LINK_SHORT; }
+  var f = document.createElement('iframe');
+  f.id = 'shortVideo';
+  f.setAttribute('allow', 'autoplay; encrypted-media');
+  f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  f.setAttribute('style', 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:35px;background:#000;z-index:3');
+  f.src = 'https://www.youtube.com/embed/' + ID_SHORT + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+  f.onload = function () {   // minta YouTube mengirim status video
+    f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'shortVideo' }), '*');
+    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 'shortVideo' }), '*');
+  };
+  document.querySelector('.quote-box').appendChild(f);
 }
+setInterval(function () { if (isNearAdzan) tutupShort(); }, 500);
+
+// Video selesai (status 0) -> tutup, kembali ke gambar utama
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('shortVideo');
+  if (!f || e.source !== f.contentWindow) return;
+  var d;
+  try { d = JSON.parse(e.data); } catch (err) { return; }
+  var status = d.event === 'onStateChange' ? d.info : (d.info && d.info.playerState);
+  if (status === 0) tutupShort();
+});
 
 function doToggleTheme() {
   var theme = document.getElementById("theme-link");

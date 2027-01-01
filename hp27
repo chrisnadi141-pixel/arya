@@ -183,10 +183,24 @@ function bukaShort() {
   f.setAttribute('allow', 'autoplay; encrypted-media');
   f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
   f.setAttribute('style', 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:35px;background:#000;z-index:3');
-  f.src = 'https://www.youtube.com/embed/' + ID_SHORT + '?autoplay=1&playsinline=1&rel=0&loop=1&playlist=' + ID_SHORT;
+  f.src = 'https://www.youtube.com/embed/' + ID_SHORT + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+  f.onload = function () {   // minta YouTube mengirim status video
+    f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'shortVideo' }), '*');
+    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 'shortVideo' }), '*');
+  };
   document.querySelector('.quote-box').appendChild(f);
 }
 setInterval(function () { if (isNearAdzan) tutupShort(); }, 500);
+
+// Video selesai (status 0) -> tutup, kembali ke gambar utama
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('shortVideo');
+  if (!f || e.source !== f.contentWindow) return;
+  var d;
+  try { d = JSON.parse(e.data); } catch (err) { return; }
+  var status = d.event === 'onStateChange' ? d.info : (d.info && d.info.playerState);
+  if (status === 0) tutupShort();
+});
 
 $('btnShort').addEventListener('click', function (e) {
   e.stopPropagation();   // jangan ikut memicu fullscreen
